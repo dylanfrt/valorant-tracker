@@ -1,0 +1,44 @@
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.player-card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.match-history {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.match-history th,
+.match-history td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--border, #444);
+}
+
+.match-history .win {
+  color: #4caf50;
+}
+
+.match-history .loss {
+  color: #e57373;
+}
+
+.error {
+  color: #e57373;
+}
