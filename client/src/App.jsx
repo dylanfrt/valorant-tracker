@@ -31,7 +31,7 @@ function App() {
 
   return (
     <main className="app">
-      <h1>Valorant Tracker</h1>
+      <h1>Valorant <span>Tracker</span></h1>
       <SearchBar onSearch={handleSearch} loading={loading} />
       <div aria-live="polite">
         {error && <p className="error">{error}</p>}
