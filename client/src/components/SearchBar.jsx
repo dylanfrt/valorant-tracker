@@ -22,6 +22,7 @@ export default function SearchBar({ onSearch, loading }) {
         placeholder="pseudo#tag"
         value={riotId}
         onChange={(e) => setRiotId(e.target.value)}
+        autoComplete="off"
         required
       />
       <label htmlFor="region">Région</label>
