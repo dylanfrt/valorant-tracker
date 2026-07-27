@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import SearchBar from './components/SearchBar';
 import PlayerCard from './components/PlayerCard';
+import MatchSummary from './components/MatchSummary';
 import MatchHistory from './components/MatchHistory';
 import './App.css';
 
@@ -31,7 +32,7 @@ function App() {
 
   return (
     <main className="app">
-      <h1>Valorant Tracker</h1>
+      <h1>Valorant <span>Tracker</span></h1>
       <SearchBar onSearch={handleSearch} loading={loading} />
       <div aria-live="polite">
         {error && <p className="error">{error}</p>}
@@ -39,6 +40,7 @@ function App() {
       {data && (
         <>
           <PlayerCard account={data.account} mmr={data.mmr} />
+          <MatchSummary matches={data.matches} playerName={searchedName} />
           <MatchHistory matches={data.matches} playerName={searchedName} />
         </>
       )}

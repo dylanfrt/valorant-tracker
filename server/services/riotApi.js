@@ -52,12 +52,27 @@ export async function getMMR(region, name, tag) {
   return data;
 }
 
-export async function getMatches(region, name, tag) {
-  const key = `matches:${region}:${name}:${tag}`;
+const MATCH_PAGE_SIZE = 10;
+const PLATFORM = 'pc';
+
+export async function getMatches(region, name, tag, totalWanted = 20) {
+  const key = `matches:${region}:${name}:${tag}:${totalWanted}`;
   const cached = getCached(key);
   if (cached) return cached;
 
-  const data = await callHenrik(`/v3/matches/${region}/${encodeURIComponent(name)}/${encodeURIComponent(tag)}`);
-  setCached(key, data);
-  return data;
+  const pages = Math.ceil(totalWanted / MATCH_PAGE_SIZE);
+  const allMatches = [];
+
+  for (let i = 0; i < pages; i++) {
+    const start = i * MATCH_PAGE_SIZE;
+    const path = `/v4/matches/${region}/${PLATFORM}/${encodeURIComponent(name)}/${encodeURIComponent(tag)}?size=${MATCH_PAGE_SIZE}&start=${start}`;
+    const data = await callHenrik(path);
+    if (!data || data.length === 0) break;
+    allMatches.push(...data);
+    if (data.length < MATCH_PAGE_SIZE) break;
+  }
+
+  const matches = allMatches.slice(0, totalWanted);
+  setCached(key, matches);
+  return matches;
 }
